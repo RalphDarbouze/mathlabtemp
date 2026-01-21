@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CP2 - Examen d'Addition et Soustraction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 10px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .welcome-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            border: 4px solid #4caf50;
+        }
+        
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #4caf50;
+        }
+        
+        .welcome-title {
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .grade-badge {
+            display: inline-block;
+            background-color: #2196f3;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .name-input-container {
+            margin: 30px 0;
+        }
+        
+        .name-label {
+            display: block;
+            font-size: 1.4rem;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .name-input {
+            width: 100%;
+            padding: 20px;
+            border: 3px solid #4caf50;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #333;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .name-input:focus {
+            border-color: #2e7d32;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .start-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px auto;
+            box-shadow: 0 4px 0 #388e3c;
+        }
+        
+        .start-btn:hover {
+            background-color: #388e3c;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #2e7d32;
+        }
+        
+        /* Main App Screen (initially hidden) */
+        .main-app {
+            display: none;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .student-name-display {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2e7d32;
+            border: 2px solid #fff;
+        }
+        
+        .exam-instructions {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        /* Current Problem Section */
+        .current-problem-section {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border: 3px solid #2196f3;
+            text-align: center;
+        }
+        
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .problem-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2196f3;
+            background-color: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 2px solid #2196f3;
+        }
+        
+        .problem-type {
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .type-addition { background-color: #4caf50; }
+        .type-soustraction { background-color: #ff9800; }
+        .type-reflexion { background-color: #9c27b0; }
+        
+        .problem-question {
+            font-size: 2rem;
+            margin: 30px 0;
+            color: #333;
+            font-weight: bold;
+            line-height: 1.4;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .answer-section {
+            margin: 30px 0;
+        }
+        
+        .answer-input {
+            width: 200px;
+            padding: 20px;
+            border: 3px solid #4caf50;
+            border-radius: 10px;
+            font-size: 2.5rem;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .answer-input:focus {
+            border-color: #2e7d32;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .answer-input:disabled {
+            background-color: #f5f5f5;
+            color: #888;
+        }
+        
+        .problem-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .check-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 0 #388e3c;
+        }
+        
+        .check-btn:hover:not(:disabled) {
+            background-color: #388e3c;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 #2e7d32;
+        }
+        
+        .check-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: none;
+            text-align: center;
+        }
+        
+        .correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+        
+        .incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 2px solid #f44336;
+        }
+        
+        /* Navigation Section */
+        .navigation-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .navigation-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .nav-btn {
+            background-color: #f5f5f5;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            padding: 15px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .nav-btn:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.current {
+            background-color: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+        
+        .nav-btn.correct {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+            border-color: #4caf50;
+        }
+        
+        .nav-btn.incorrect {
+            background-color: #ffcdd2;
+            color: #c62828;
+            border-color: #f44336;
+        }
+        
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .prev-btn, .next-btn {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .prev-btn:hover, .next-btn:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .prev-btn:disabled, .next-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            width: 100%;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e0e0e0;
+            margin-top: 20px;
+        }
+        
+        .progress-bar-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .topic-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .topic-progress-item {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .topic-progress-item.addition { border-top: 4px solid #4caf50; }
+        .topic-progress-item.soustraction { border-top: 4px solid #ff9800; }
+        .topic-progress-item.reflexion { border-top: 4px solid #9c27b0; }
+        
+        .topic-progress-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .topic-progress-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+            margin: 5px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-btn {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .report-btn:hover {
+            background-color: #1976d2;
+            transform: translateY(-3px);
+        }
+        
+        .reset-btn {
+            background-color: #ff5722;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #d84315;
+            transform: translateY(-3px);
+        }
+        
+        .change-name-btn {
+            background-color: #9c27b0;
+            color: white;
+        }
+        
+        .change-name-btn:hover {
+            background-color: #7b1fa2;
+            transform: translateY(-3px);
+        }
+        
+        .exam-note {
+            background-color: #fff3e0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #ef6c00;
+            border: 2px solid #ff9800;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .action-btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .problem-question {
+                font-size: 1.6rem;
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .welcome-content {
+                padding: 20px;
+            }
+            
+            .answer-input {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .current-problem-section, .navigation-section, .progress-section {
+                padding: 20px;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .nav-btn {
+                font-size: 1.1rem;
+                padding: 12px 5px;
+            }
+            
+            .check-btn {
+                padding: 15px 20px;
+                font-size: 1.2rem;
+            }
+            
+            .answer-input {
+                width: 150px;
+                font-size: 2rem;
+                padding: 15px;
+            }
+            
+            .welcome-icon {
+                font-size: 3rem;
+            }
+            
+            .topic-progress {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navigation-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .problem-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .check-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .prev-btn, .next-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Animation for correct answers */
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .correct-animation {
+            animation: celebrate 0.5s ease;
+        }
+        
+        /* Slide animation for problem changes */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-content slide-in">
+                <div class="welcome-icon">📝➕➖</div>
+                <div class="grade-badge">CP2 - NIVEAU EXAMEN</div>
+                <h1 class="welcome-title">EXAMEN D'ADDITION ET SOUSTRACTION</h1>
+                <p class="welcome-subtitle">Test de compétences mathématiques avancées</p>
+                
+                <div class="name-input-container">
+                    <label for="student-name" class="name-label">
+                        <i class="fas fa-user-graduate"></i> Votre nom pour le certificat:
+                    </label>
+                    <input type="text" id="student-name" class="name-input" placeholder="Entrez votre nom" maxlength="30">
+                    <p style="margin-top: 10px; color: #666; font-size: 1rem;">
+                        Votre nom apparaîtra sur votre certificat de réussite
+                    </p>
+                </div>
+                
+                <button id="start-btn" class="start-btn">
+                    <i class="fas fa-play-circle"></i> Commencer l'examen
+                </button>
+                
+                <div style="margin-top: 30px; padding: 15px; background-color: #f9f9f9; border-radius: 8px; border: 2px solid #e0e0e0;">
+                    <p style="color: #333; font-weight: bold;">
+                        <i class="fas fa-info-circle"></i> Examen: 40 problèmes sans aide. Certificat officiel disponible.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main App Screen (hidden initially) -->
+        <div id="main-app" class="main-app">
+            <header>
+                <h1><i class="fas fa-file-alt"></i> EXAMEN CP2 - ADDITION ET SOUSTRACTION</h1>
+                <p class="subtitle">Test de compétences mathématiques avancées</p>
+                <div class="student-name-display" id="student-name-display">
+                    <i class="fas fa-user"></i> Candidat: <span id="displayed-name">[Nom]</span>
+                </div>
+            </header>
+            
+            <div class="exam-instructions">
+                <p>⚠️ <strong>INSTRUCTIONS:</strong> Résolvez chaque problème sans assistance. L'examen contient des additions, soustractions et calculs réfléchis.</p>
+            </div>
+            
+            <div class="content">
+                <!-- Current Problem Section -->
+                <section class="current-problem-section slide-in" id="current-problem-section">
+                    <div class="problem-header">
+                        <div class="problem-number" id="current-problem-number">Question 1/40</div>
+                        <div class="problem-type type-addition" id="current-problem-type">Addition</div>
+                    </div>
+                    
+                    <div class="problem-question" id="current-problem-question">
+                        Chargement de la question...
+                    </div>
+                    
+                    <div class="answer-section">
+                        <input type="number" id="current-answer-input" class="answer-input" placeholder="Votre réponse">
+                        
+                        <div class="problem-buttons">
+                            <button id="check-answer-btn" class="check-btn">
+                                <i class="fas fa-check-circle"></i> Vérifier la réponse
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="current-feedback" class="feedback" style="display:none;">
+                        <!-- Feedback will be displayed here -->
+                    </div>
+                </section>
+                
+                <!-- Navigation Section -->
+                <section class="navigation-section">
+                    <h2><i class="fas fa-list-ol"></i> Navigation</h2>
+                    <p>Questions:</p>
+                    
+                    <div class="navigation-buttons" id="navigation-buttons">
+                        <!-- Navigation buttons will be dynamically generated here -->
+                    </div>
+                    
+                    <div class="nav-controls">
+                        <button id="prev-btn" class="prev-btn">
+                            <i class="fas fa-arrow-left"></i> Précédent
+                        </button>
+                        <button id="next-btn" class="next-btn">
+                            Suivant <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Progress Section -->
+                <section class="progress-section">
+                    <h2><i class="fas fa-chart-line"></i> Votre Progression par Thème</h2>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <div id="progress-text" style="text-align: center; font-weight: bold; color: #2e7d32;">0% complété</div>
+                    </div>
+                    
+                    <div class="topic-progress">
+                        <div class="topic-progress-item addition">
+                            <div class="topic-progress-value" id="addition-correct">0</div>
+                            <div class="topic-progress-label">Addition</div>
+                        </div>
+                        <div class="topic-progress-item soustraction">
+                            <div class="topic-progress-value" id="soustraction-correct">0</div>
+                            <div class="topic-progress-label">Soustraction</div>
+                        </div>
+                        <div class="topic-progress-item reflexion">
+                            <div class="topic-progress-value" id="reflexion-correct">0</div>
+                            <div class="topic-progress-label">Calcul réfléchi</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="correct-count">0</div>
+                            <div class="stat-label">Correctes</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="incorrect-count">0</div>
+                            <div class="stat-label">Incorrectes</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="completed-count">0</div>
+                            <div class="stat-label">Répondues</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="score-percentage">0%</div>
+                            <div class="stat-label">Score Total</div>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-award"></i> Certificat de Réussite</h3>
+                    <p>Générez votre certificat officiel après avoir complété l'examen!</p>
+                    
+                    <div class="controls">
+                        <button id="generate-report" class="action-btn report-btn">
+                            <i class="fas fa-file-certificate"></i> Obtenir mon certificat
+                        </button>
+                        <button id="reset-app" class="action-btn reset-btn">
+                            <i class="fas fa-redo"></i> Recommencer l'examen
+                        </button>
+                        <button id="change-name" class="action-btn change-name-btn">
+                            <i class="fas fa-user-edit"></i> Changer de nom
+                        </button>
+                    </div>
+                    
+                    <div class="exam-note">
+                        <p><i class="fas fa-exclamation-triangle"></i> <strong>Note:</strong> Aucune aide n'est disponible pendant cet examen. Testez vos vraies compétences!</p>
+                    </div>
+                </section>
+            </div>
+            
+            <footer>
+                <p>Examen CP2 - Certification Officielle &copy; 2026</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Student name variable
+        let studentName = "";
+        
+        // Current problem index
+        let currentProblemIndex = 0;
+        
+        // CP2 Math problems for exam - NO HINTS
+        const mathProblems = [
+            // ADDITION problems (15 problems)
+            { id: 1, type: "addition", question: "Marie a 5 bonbons. Paul lui donne 3 bonbons. Combien de bonbons a Marie maintenant?", num1: 5, num2: 3, answer: 8 },
+            { id: 2, type: "addition", question: "Il y a 4 oiseaux sur l'arbre. 2 autres arrivent. Combien d'oiseaux maintenant?", num1: 4, num2: 2, answer: 6 },
+            { id: 3, type: "addition", question: "Dans un panier, il y a 6 pommes. Maman ajoute 3 pommes. Combien de pommes maintenant?", num1: 6, num2: 3, answer: 9 },
+            { id: 4, type: "addition", question: "Marc a 7 billes. Il en gagne 2 en jouant. Combien de billes a-t-il maintenant?", num1: 7, num2: 2, answer: 9 },
+            { id: 5, type: "addition", question: "Un chat a 4 pattes. Un autre chat a aussi 4 pattes. Combien de pattes en tout?", num1: 4, num2: 4, answer: 8 },
+            { id: 6, type: "addition", question: "Sarah a 3 crayons rouges et 5 crayons bleus. Combien de crayons en total?", num1: 3, num2: 5, answer: 8 },
+            { id: 7, type: "addition", question: "Il y a 8 enfants qui jouent. 1 autre enfant arrive. Combien d'enfants maintenant?", num1: 8, num2: 1, answer: 9 },
+            { id: 8, type: "addition", question: "Dans un jardin, il y a 2 roses et 7 tulipes. Combien de fleurs en total?", num1: 2, num2: 7, answer: 9 },
+            { id: 9, type: "addition", question: "Un bus a 9 passagers. 0 autre ne monte. Combien de passagers maintenant?", num1: 9, num2: 0, answer: 9 },
+            { id: 10, type: "addition", question: "Pierre a 5 HTG. Il trouve 4 HTG par terre. Combien d'argent a-t-il maintenant?", num1: 5, num2: 4, answer: 9 },
+            { id: 11, type: "addition", question: "Lucie a 6 autocollants. Sa sœur lui en donne 3. Combien d'autocollants maintenant?", num1: 6, num2: 3, answer: 9 },
+            { id: 12, type: "addition", question: "Un sac contient 8 bonbons. On en ajoute 2. Combien de bonbons maintenant?", num1: 8, num2: 2, answer: 10 },
+            { id: 13, type: "addition", question: "Dans une boîte, il y a 7 crayons. On en met 1 de plus. Combien de crayons?", num1: 7, num2: 1, answer: 8 },
+            { id: 14, type: "addition", question: "Un arbre a 9 feuilles. Le vent en apporte 1. Combien de feuilles maintenant?", num1: 9, num2: 1, answer: 10 },
+            { id: 15, type: "addition", question: "Jacques a 10 HTG. Son père lui donne 0 HTG. Combien a-t-il maintenant?", num1: 10, num2: 0, answer: 10 },
+            
+            // SUBTRACTION problems (15 problems)
+            { id: 16, type: "soustraction", question: "Marie a 8 bonbons. Elle en mange 3. Combien lui reste-t-il?", num1: 8, num2: 3, answer: 5 },
+            { id: 17, type: "soustraction", question: "Il y a 7 oiseaux. 2 s'envolent. Combien reste-t-il d'oiseaux?", num1: 7, num2: 2, answer: 5 },
+            { id: 18, type: "soustraction", question: "Un panier a 9 pommes. On en retire 4. Combien reste-t-il de pommes?", num1: 9, num2: 4, answer: 5 },
+            { id: 19, type: "soustraction", question: "Marc a 10 billes. Il en perd 5. Combien lui reste-t-il?", num1: 10, num2: 5, answer: 5 },
+            { id: 20, type: "soustraction", question: "Sarah a 6 crayons. Elle en donne 2 à son ami. Combien lui reste-t-il?", num1: 6, num2: 2, answer: 4 },
+            { id: 21, type: "soustraction", question: "Il y a 8 enfants. 3 partent jouer ailleurs. Combien reste-t-il d'enfants?", num1: 8, num2: 3, answer: 5 },
+            { id: 22, type: "soustraction", question: "Un sac contient 7 bonbons. J'en mange 1. Combien reste-t-il?", num1: 7, num2: 1, answer: 6 },
+            { id: 23, type: "soustraction", question: "Pierre a 9 HTG. Il dépense 4 HTG. Combien lui reste-t-il?", num1: 9, num2: 4, answer: 5 },
+            { id: 24, type: "soustraction", question: "Lucie a 5 autocollants. Elle en colle 2 dans son cahier. Combien lui reste-t-il?", num1: 5, num2: 2, answer: 3 },
+            { id: 25, type: "soustraction", question: "Un arbre a 10 feuilles. 6 tombent. Combien reste-t-il de feuilles?", num1: 10, num2: 6, answer: 4 },
+            { id: 26, type: "soustraction", question: "Jacques a 8 billes. Il en donne 0 à son ami. Combien lui reste-t-il?", num1: 8, num2: 0, answer: 8 },
+            { id: 27, type: "soustraction", question: "Marie a 9 bonbons. Elle en mange 9. Combien lui reste-t-il?", num1: 9, num2: 9, answer: 0 },
+            { id: 28, type: "soustraction", question: "Un panier a 6 oranges. On en prend 3. Combien reste-t-il?", num1: 6, num2: 3, answer: 3 },
+            { id: 29, type: "soustraction", question: "Marc a 7 HTG. Il dépense 7 HTG. Combien lui reste-t-il?", num1: 7, num2: 7, answer: 0 },
+            { id: 30, type: "soustraction", question: "Il y a 5 oiseaux. 0 ne s'envole. Combien reste-t-il d'oiseaux?", num1: 5, num2: 0, answer: 5 },
+            
+            // REFLECTIVE CALCULATION problems (10 problems)
+            { id: 31, type: "reflexion", question: "Pour calculer 8 + 6, Marie pense: 8 + 2 + 4. Quel est le résultat?", strategy: "8 + 2 + 4", answer: 14 },
+            { id: 32, type: "reflexion", question: "Pour calculer 9 + 5, Paul pense: 10 + 5 - 1. Quel est le résultat?", strategy: "10 + 5 - 1", answer: 14 },
+            { id: 33, type: "reflexion", question: "Pour calculer 7 + 8, Sarah pense: 7 + 7 + 1. Quel est le résultat? (7 + 7 = 14)", strategy: "7 + 7 + 1", answer: 15 },
+            { id: 34, type: "reflexion", question: "Pour calculer 13 - 5, Marc pense: 13 - 3 - 2. Quel est le résultat?", strategy: "13 - 3 - 2", answer: 8 },
+            { id: 35, type: "reflexion", question: "Pour calculer 15 - 7, Lucie pense: 15 - 5 - 2. Quel est le résultat?", strategy: "15 - 5 - 2", answer: 8 },
+            { id: 36, type: "reflexion", question: "Si 6 + 4 = 10, alors 6 + 5 = ? (pense: 10 + 1)", strategy: "6 + 4 + 1", answer: 11 },
+            { id: 37, type: "reflexion", question: "Si 8 + 2 = 10, alors 8 + 3 = ? (pense: 10 + 1)", strategy: "8 + 2 + 1", answer: 11 },
+            { id: 38, type: "reflexion", question: "Pour calculer 9 + 9, pense au double de 9. Quel est le résultat?", strategy: "Double de 9", answer: 18 },
+            { id: 39, type: "reflexion", question: "Pour calculer 14 - 6, pense: 6 + ? = 14. Quel est le résultat?", strategy: "6 + ? = 14", answer: 8 },
+            { id: 40, type: "reflexion", question: "Pour calculer 7 + 5, pense: 7 + 3 + 2. Quel est le résultat?", strategy: "7 + 3 + 2", answer: 12 }
+        ];
+
+        // Initialize app state
+        let userAnswers = Array(mathProblems.length).fill(null);
+        let userResults = Array(mathProblems.length).fill(null);
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let completedCount = 0;
+        let topicStats = {
+            addition: { correct: 0, total: 15 },
+            soustraction: { correct: 0, total: 15 },
+            reflexion: { correct: 0, total: 10 }
+        };
+
+        // DOM elements
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainApp = document.getElementById('main-app');
+        const studentNameInput = document.getElementById('student-name');
+        const startBtn = document.getElementById('start-btn');
+        const displayedNameElement = document.getElementById('displayed-name');
+        const studentNameDisplay = document.getElementById('student-name-display');
+        
+        // Current problem elements
+        const currentProblemSection = document.getElementById('current-problem-section');
+        const currentProblemNumber = document.getElementById('current-problem-number');
+        const currentProblemType = document.getElementById('current-problem-type');
+        const currentProblemQuestion = document.getElementById('current-problem-question');
+        const currentAnswerInput = document.getElementById('current-answer-input');
+        const checkAnswerBtn = document.getElementById('check-answer-btn');
+        const currentFeedback = document.getElementById('current-feedback');
+        
+        // Navigation elements
+        const navigationButtons = document.getElementById('navigation-buttons');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        // Progress elements
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const correctCountElement = document.getElementById('correct-count');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+        const completedCountElement = document.getElementById('completed-count');
+        const scorePercentageElement = document.getElementById('score-percentage');
+        
+        // Topic progress elements
+        const additionCorrectElement = document.getElementById('addition-correct');
+        const soustractionCorrectElement = document.getElementById('soustraction-correct');
+        const reflexionCorrectElement = document.getElementById('reflexion-correct');
+        
+        const generateReportBtn = document.getElementById('generate-report');
+        const resetAppBtn = document.getElementById('reset-app');
+        const changeNameBtn = document.getElementById('change-name');
+
+        // Initialize the app
+        function initApp() {
+            // Check if there's a saved name in localStorage
+            const savedName = localStorage.getItem('cp2_exam_name');
+            if (savedName) {
+                studentName = savedName;
+                // Auto-start the app if name exists
+                startApp();
+            } else {
+                // Show welcome screen
+                welcomeScreen.style.display = 'flex';
+                mainApp.style.display = 'none';
+            }
+            
+            // Add event listeners
+            startBtn.addEventListener('click', startApp);
+            studentNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startApp();
+                }
+            });
+            
+            // Problem event listeners
+            checkAnswerBtn.addEventListener('click', checkCurrentAnswer);
+            currentAnswerInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkCurrentAnswer();
+                }
+            });
+            
+            // Navigation event listeners
+            prevBtn.addEventListener('click', goToPreviousProblem);
+            nextBtn.addEventListener('click', goToNextProblem);
+            
+            // Control event listeners
+            generateReportBtn.addEventListener('click', generatePDFReport);
+            resetAppBtn.addEventListener('click', resetApp);
+            changeNameBtn.addEventListener('click', changeName);
+        }
+
+        // Start the app with student name
+        function startApp() {
+            const name = studentNameInput.value.trim();
+            
+            if (!name && !studentName) {
+                alert("Veuillez entrer votre nom pour l'examen!");
+                studentNameInput.focus();
+                return;
+            }
+            
+            if (name) {
+                studentName = name;
+                // Save name to localStorage for future sessions
+                localStorage.setItem('cp2_exam_name', studentName);
+            }
+            
+            // Update displayed name
+            displayedNameElement.textContent = studentName;
+            
+            // Switch to main app
+            welcomeScreen.style.display = 'none';
+            mainApp.style.display = 'block';
+            
+            // Initialize app
+            updateNavigationButtons();
+            updateProgress();
+            updateTopicProgress();
+            loadProblem(currentProblemIndex);
+        }
+
+        // Change student name
+        function changeName() {
+            if (confirm("Changer votre nom? Vous retournerez à l'écran d'accueil.")) {
+                // Clear saved name
+                localStorage.removeItem('cp2_exam_name');
+                studentName = "";
+                
+                // Reset app state
+                userAnswers = Array(mathProblems.length).fill(null);
+                userResults = Array(mathProblems.length).fill(null);
+                correctCount = 0;
+                incorrectCount = 0;
+                completedCount = 0;
+                currentProblemIndex = 0;
+                topicStats = {
+                    addition: { correct: 0, total: 15 },
+                    soustraction: { correct: 0, total: 15 },
+                    reflexion: { correct: 0, total: 10 }
+                };
+                
+                // Switch back to welcome screen
+                mainApp.style.display = 'none';
+                welcomeScreen.style.display = 'flex';
+                studentNameInput.value = "";
+                studentNameInput.focus();
+            }
+        }
+
+        // Load a specific problem
+        function loadProblem(index) {
+            if (index < 0 || index >= mathProblems.length) return;
+            
+            currentProblemIndex = index;
+            const problem = mathProblems[index];
+            
+            // Update problem display
+            currentProblemNumber.textContent = `Question ${index + 1}/40`;
+            currentProblemQuestion.textContent = problem.question;
+            
+            // Update problem type and color
+            currentProblemType.textContent = getTypeName(problem.type);
+            currentProblemType.className = `problem-type type-${problem.type}`;
+            
+            // Update answer input
+            currentAnswerInput.value = userAnswers[index] !== null ? userAnswers[index] : '';
+            
+            // Update buttons state
+            updateButtonsState();
+            
+            // Hide feedback
+            currentFeedback.style.display = 'none';
+            
+            // Focus on answer input if not already answered
+            if (userResults[index] === null) {
+                currentAnswerInput.disabled = false;
+                currentAnswerInput.focus();
+            } else {
+                currentAnswerInput.disabled = true;
+            }
+            
+            // Update navigation buttons highlight
+            updateNavigationButtons();
+            
+            // Add slide animation
+            currentProblemSection.classList.remove('slide-in');
+            void currentProblemSection.offsetWidth;
+            currentProblemSection.classList.add('slide-in');
+        }
+
+        // Get French name for problem type
+        function getTypeName(type) {
+            const typeNames = {
+                'addition': 'Addition',
+                'soustraction': 'Soustraction',
+                'reflexion': 'Calcul réfléchi'
+            };
+            return typeNames[type] || type;
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            navigationButtons.innerHTML = '';
+            
+            for (let i = 0; i < mathProblems.length; i++) {
+                const button = document.createElement('button');
+                button.className = 'nav-btn';
+                button.textContent = i + 1;
+                
+                // Add appropriate class based on status
+                if (i === currentProblemIndex) {
+                    button.classList.add('current');
+                } else if (userResults[i] === true) {
+                    button.classList.add('correct');
+                } else if (userResults[i] === false) {
+                    button.classList.add('incorrect');
+                }
+                
+                // Add click event
+                button.addEventListener('click', () => {
+                    loadProblem(i);
+                });
+                
+                navigationButtons.appendChild(button);
+            }
+            
+            // Update prev/next button states
+            prevBtn.disabled = currentProblemIndex === 0;
+            nextBtn.disabled = currentProblemIndex === mathProblems.length - 1;
+        }
+
+        // Update buttons state based on current problem
+        function updateButtonsState() {
+            const isAnswered = userResults[currentProblemIndex] !== null;
+            
+            checkAnswerBtn.disabled = isAnswered;
+            
+            if (isAnswered) {
+                checkAnswerBtn.innerHTML = '<i class="fas fa-check"></i> Déjà répondu';
+            } else {
+                checkAnswerBtn.innerHTML = '<i class="fas fa-check-circle"></i> Vérifier la réponse';
+            }
+        }
+
+        // Check current answer
+        function checkCurrentAnswer() {
+            const answer = parseInt(currentAnswerInput.value);
+            const problem = mathProblems[currentProblemIndex];
+            
+            if (isNaN(answer)) {
+                alert("Veuillez entrer un nombre valide!");
+                currentAnswerInput.focus();
+                return;
+            }
+            
+            userAnswers[currentProblemIndex] = answer;
+            const isCorrect = answer === problem.answer;
+            userResults[currentProblemIndex] = isCorrect;
+            
+            // Update counts
+            if (isCorrect) {
+                correctCount++;
+                topicStats[problem.type].correct++;
+                currentFeedback.className = 'feedback correct';
+                
+                if (problem.type === "reflexion") {
+                    currentFeedback.innerHTML = `<i class="fas fa-check-circle"></i> Correct! ${problem.strategy} = ${problem.answer}`;
+                } else {
+                    currentFeedback.innerHTML = `<i class="fas fa-check-circle"></i> Correct! La réponse est ${problem.answer}`;
+                }
+                
+                // Add celebration animation
+                currentProblemSection.classList.add('correct-animation');
+                setTimeout(() => {
+                    currentProblemSection.classList.remove('correct-animation');
+                }, 500);
+            } else {
+                incorrectCount++;
+                currentFeedback.className = 'feedback incorrect';
+                
+                if (problem.type === "reflexion") {
+                    currentFeedback.innerHTML = `<i class="fas fa-times-circle"></i> Incorrect. ${problem.strategy} = ${problem.answer}`;
+                } else {
+                    currentFeedback.innerHTML = `<i class="fas fa-times-circle"></i> Incorrect. La bonne réponse est ${problem.answer}`;
+                }
+            }
+            
+            completedCount = correctCount + incorrectCount;
+            
+            // Show feedback
+            currentFeedback.style.display = 'block';
+            
+            // Disable input
+            currentAnswerInput.disabled = true;
+            
+            // Update navigation
+            updateNavigationButtons();
+            updateButtonsState();
+            
+            // Update progress
+            updateProgress();
+            updateTopicProgress();
+            
+            // Auto-advance to next problem after 2 seconds
+            if (currentProblemIndex < mathProblems.length - 1) {
+                setTimeout(() => {
+                    goToNextProblem();
+                }, 2000);
+            }
+        }
+
+        // Go to previous problem
+        function goToPreviousProblem() {
+            if (currentProblemIndex > 0) {
+                loadProblem(currentProblemIndex - 1);
+            }
+        }
+
+        // Go to next problem
+        function goToNextProblem() {
+            if (currentProblemIndex < mathProblems.length - 1) {
+                loadProblem(currentProblemIndex + 1);
+            }
+        }
+
+        // Update progress bar and statistics
+        function updateProgress() {
+            const totalTasks = mathProblems.length;
+            const progressPercentage = (completedCount / totalTasks) * 100;
+            const scorePercentage = completedCount > 0 ? Math.round((correctCount / completedCount) * 100) : 0;
+            
+            // Update progress bar
+            progressFill.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${Math.round(progressPercentage)}% complété`;
+            
+            // Update statistics
+            correctCountElement.textContent = correctCount;
+            incorrectCountElement.textContent = incorrectCount;
+            completedCountElement.textContent = completedCount;
+            scorePercentageElement.textContent = `${scorePercentage}%`;
+        }
+
+        // Update topic progress
+        function updateTopicProgress() {
+            additionCorrectElement.textContent = `${topicStats.addition.correct}/${topicStats.addition.total}`;
+            soustractionCorrectElement.textContent = `${topicStats.soustraction.correct}/${topicStats.soustraction.total}`;
+            reflexionCorrectElement.textContent = `${topicStats.reflexion.correct}/${topicStats.reflexion.total}`;
+        }
+
+        // Generate PDF certificate with green star
+        async function generatePDFReport() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Set background color
+            doc.setFillColor(240, 245, 240);
+            doc.rect(0, 0, 210, 297, 'F');
+            
+            // Add decorative border
+            doc.setDrawColor(46, 125, 50);
+            doc.setLineWidth(8);
+            doc.rect(5, 5, 200, 287);
+            
+            // Add title
+            doc.setFontSize(28);
+            doc.setTextColor(33, 33, 33);
+            doc.text("CERTIFICAT DE RÉUSSITE CP2", 105, 35, null, null, 'center');
+            
+            // Add subtitle
+            doc.setFontSize(18);
+            doc.setTextColor(76, 175, 80);
+            doc.text("Examen d'Addition et Soustraction", 105, 50, null, null, 'center');
+            
+            // Add decorative elements
+            doc.setFontSize(40);
+            doc.setTextColor(76, 175, 80);
+            doc.text("✓", 105, 70, null, null, 'center');
+            
+            // Add student name
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            doc.text("Ce certificat est décerné à:", 105, 90, null, null, 'center');
+            
+            doc.setFontSize(26);
+            doc.setTextColor(46, 125, 50);
+            const displayName = studentName || "Candidat";
+            doc.text(displayName.toUpperCase(), 105, 110, null, null, 'center');
+            
+            // Add achievement text
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            doc.text("pour avoir réussi l'examen de mathématiques CP2", 105, 130, null, null, 'center');
+            doc.text("avec les résultats suivants:", 105, 140, null, null, 'center');
+            
+            // Add date
+            const today = new Date();
+            const dateString = today.toLocaleDateString('fr-FR');
+            doc.text(`Date d'examen: ${dateString}`, 105, 155, null, null, 'center');
+            
+            // Add results section
+            doc.setFillColor(255, 255, 255);
+            doc.setDrawColor(76, 175, 80);
+            doc.setLineWidth(2);
+            doc.roundedRect(30, 165, 150, 80, 5, 5, 'FD');
+            
+            doc.setFontSize(20);
+            doc.setTextColor(76, 175, 80);
+            doc.text("RÉSULTATS PAR THÈME", 105, 180, null, null, 'center');
+            
+            // Add topic results
+            doc.setFontSize(14);
+            doc.setTextColor(0, 0, 0);
+            
+            const startY = 195;
+            const lineHeight = 15;
+            
+            doc.text(`Addition: ${topicStats.addition.correct}/${topicStats.addition.total}`, 40, startY);
+            doc.text(`Soustraction: ${topicStats.soustraction.correct}/${topicStats.soustraction.total}`, 40, startY + lineHeight);
+            doc.text(`Calcul réfléchi: ${topicStats.reflexion.correct}/${topicStats.reflexion.total}`, 40, startY + lineHeight * 2);
+            
+            // Add overall score
+            const totalTasks = mathProblems.length;
+            const scorePercentage = completedCount > 0 ? Math.round((correctCount / completedCount) * 100) : 0;
+            
+            doc.setFontSize(16);
+            doc.setTextColor(46, 125, 50);
+            doc.text(`SCORE GLOBAL: ${scorePercentage}%`, 105, startY + lineHeight * 4, null, null, 'center');
+            
+            // Add certification info
+            doc.setFontSize(10);
+            doc.setTextColor(117, 117, 117);
+            doc.text("Certificat officiel - Examen validé", 105, 260, null, null, 'center');
+            
+            // Add teacher signature area
+            doc.setFontSize(12);
+            doc.setTextColor(117, 117, 117);
+            doc.text("Signature du professeur:", 60, 280);
+            doc.line(60, 282, 150, 282);
+            
+            // ADD GREEN STAR IN BOTTOM RIGHT
+            doc.setFontSize(20);
+            doc.setTextColor(76, 175, 80);
+            doc.text("★", 190, 285); // Green star in bottom right
+            
+            // Save the PDF
+            const fileName = studentName ? 
+                `certificat-cp2-${studentName.replace(/\s+/g, '-')}.pdf` : 
+                `certificat-cp2-${dateString}.pdf`;
+            doc.save(fileName);
+        }
+
+        // Reset the app
+        function resetApp() {
+            if (confirm("Voulez-vous recommencer l'examen? Toutes vos réponses seront perdues.")) {
+                userAnswers = Array(mathProblems.length).fill(null);
+                userResults = Array(mathProblems.length).fill(null);
+                correctCount = 0;
+                incorrectCount = 0;
+                completedCount = 0;
+                currentProblemIndex = 0;
+                topicStats = {
+                    addition: { correct: 0, total: 15 },
+                    soustraction: { correct: 0, total: 15 },
+                    reflexion: { correct: 0, total: 10 }
+                };
+                
+                loadProblem(currentProblemIndex);
+                updateNavigationButtons();
+                updateProgress();
+                updateTopicProgress();
+            }
+        }
+
+        // Initialize the app when the page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
